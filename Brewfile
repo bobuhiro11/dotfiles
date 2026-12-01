@@ -33,6 +33,8 @@ brew "step"
 brew "ipcalc"
 brew "ccusage"
 brew "parquet-cli"
+brew "apm"
+brew "herdr"
 
 cask "alacritty"
 cask "wezterm"
