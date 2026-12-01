@@ -4,3 +4,6 @@ targets: [codex]
 dependencies:
   apm:
     - ~/.apm-local
+    - obra/superpowers/skills/verification-before-completion
+    - obra/superpowers/skills/systematic-debugging
+    - obra/superpowers/skills/receiving-code-review
