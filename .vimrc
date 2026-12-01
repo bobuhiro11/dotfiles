@@ -425,6 +425,30 @@ augroup MyAutoCmd
   autocmd BufRead * if expand('%') != '' && &buftype !~ 'nofile' | silent loadview | endif
 augroup END
 
+if !has('nvim') && has('job') && empty($TMUX)
+      \ && !empty($HERDR_PANE_ID) && !empty($HERDR_SOCKET_PATH)
+  function! s:HerdrNavigate(window, direction) abort
+    if winnr(a:window) != winnr()
+      execute 'wincmd ' . a:window
+      return
+    endif
+    call job_start(['/bin/sh', expand('~/bin/navigate.sh'), 'edge',
+          \ a:direction, $HERDR_PANE_ID],
+          \ {'in_io': 'null', 'out_io': 'null', 'err_io': 'null'})
+  endfunction
+
+  " Reserved for injected Herdr keys, scoped to Vim in a Herdr pane.
+  for [s:key, s:window, s:direction] in [
+        \ ['F9', 'h', 'left'], ['F10', 'j', 'down'],
+        \ ['F11', 'k', 'up'], ['F12', 'l', 'right']]
+    for s:mode in ['n', 'i', 'x', 't']
+      execute s:mode . 'noremap <silent> <' . s:key . '> <Cmd>call <SID>HerdrNavigate('
+            \ . string(s:window) . ', ' . string(s:direction) . ')<CR>'
+    endfor
+  endfor
+  unlet s:key s:window s:direction s:mode
+endif
+
 if filereadable(expand('~/.vimrc.local'))
   source ~/.vimrc.local
 endif
