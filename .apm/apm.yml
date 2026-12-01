@@ -1,6 +1,6 @@
 name: dotfiles
 version: 1.0.0
-targets: [codex]
+targets: [claude, codex]
 dependencies:
   apm:
     - ~/.apm-local
