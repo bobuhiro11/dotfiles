@@ -62,7 +62,10 @@ export PATH="$HOME/.local/bin:$PATH"
 
 export HISTCONTROL=ignoredups
 export HISTTIMEFORMAT="%Y-%m-%d %T "
-export PROMPT_COMMAND="history -a; history -n"
+if [[ $- == *i* ]]; then
+  # Incremental reads can skip or duplicate commands from another pane.
+  PROMPT_COMMAND='history -a && [[ -r $HISTFILE ]] && history -c && history -r'
+fi
 export FZF_DEFAULT_COMMAND="find -L . -type d -name '.git' -prune -o -type d -name '.cache' -prune -o -type d -name 'vendor' -prune -o -type f"
 export FZF_DEFAULT_OPTS="--bind=ctrl-k:kill-line --height 1% --min-height=8"
 export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS' --color=fg:#383a42,bg:#fafafa,hl:#e45649 --color=fg+:#383a42,bg+:#f0f0f0,hl+:#e45649'
