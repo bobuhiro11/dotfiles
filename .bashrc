@@ -8,6 +8,7 @@ alias rm='rm -i'
 alias cp='cp -i'
 alias mv='mv -i'
 alias sudo='sudo -E '
+alias codex='codex --profile local'
 alias sriov_summary='grep -r "" \
   /sys/class/net/*/device/sriov_numvfs \
   /sys/class/net/*/device/sriov_totalvfs \
