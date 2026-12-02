@@ -13,3 +13,5 @@ description: Shared workflow for Claude Code and Codex
 - Follow the GitHub pull request template and describe the changes clearly.
 - Identify the agent that made the change in the pull request description and
   commit message.
+- For development work, consult the `karpathy-guidelines` skill before
+  coding, reviewing, or refactoring.

@@ -7,3 +7,4 @@ dependencies:
     - obra/superpowers/skills/verification-before-completion
     - obra/superpowers/skills/systematic-debugging
     - obra/superpowers/skills/receiving-code-review
+    - multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines
