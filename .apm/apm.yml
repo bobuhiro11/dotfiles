@@ -1,10 +1,11 @@
 name: dotfiles
 version: 1.0.0
-targets: [claude, codex]
+targets: [codex]
 dependencies:
   apm:
     - ~/.apm/shared-instructions
     - ~/.apm-local
+    - ~/.apm/tmux-agent-status
     - obra/superpowers/skills/verification-before-completion
     - obra/superpowers/skills/systematic-debugging
     - obra/superpowers/skills/receiving-code-review

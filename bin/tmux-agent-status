@@ -1,0 +1,14 @@
+#!/bin/sh
+# Update the status of the tmux pane containing this agent.
+[ -n "${TMUX_PANE:-}" ] || exit 0
+
+case ${1:-} in
+    working|waiting|done)
+        tmux set-option -p -t "$TMUX_PANE" @agent_pane_state "$1" 2>/dev/null
+        ;;
+    '')
+        tmux set-option -pu -t "$TMUX_PANE" @agent_pane_state 2>/dev/null
+        ;;
+esac
+
+exit 0
