@@ -116,6 +116,8 @@ pane_borders = "auto"
 pane_outer_borders = false
 pane_scrollbars = false
 pane_gaps = false
+sidebar_collapsed_mode = "compact"
+status_indicators = "symbols"
 
 [ui.sidebar.spaces]
 row_gap = 0
