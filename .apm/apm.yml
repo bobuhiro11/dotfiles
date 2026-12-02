@@ -3,6 +3,7 @@ version: 1.0.0
 targets: [claude, codex]
 dependencies:
   apm:
+    - ~/.apm/shared-instructions
     - ~/.apm-local
     - obra/superpowers/skills/verification-before-completion
     - obra/superpowers/skills/systematic-debugging
