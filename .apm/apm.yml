@@ -3,9 +3,8 @@ version: 1.0.0
 targets: [codex]
 dependencies:
   apm:
-    - ~/.apm/shared-instructions
+    - ~/.apm-global
     - ~/.apm-local
-    - ~/.apm/tmux-agent-status
     - obra/superpowers/skills/verification-before-completion
     - obra/superpowers/skills/systematic-debugging
     - obra/superpowers/skills/receiving-code-review
