@@ -23,6 +23,28 @@ curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.c
 vim -c PlugUpdate +quitall
 
 # apm
+mkdir -p "$HOME/.apm" "$HOME/.apm-local"
+if [ ! -e "$HOME/.apm-local/apm.yml" ]; then
+    cat > "$HOME/.apm-local/apm.yml" <<'EOF'
+name: local
+version: 1.0.0
+dependencies:
+  apm: []
+EOF
+fi
+
+if [ ! -e "$HOME/.apm/apm.yml" ]; then
+    cat > "$HOME/.apm/apm.yml" <<'EOF'
+name: apm
+version: 1.0.0
+targets: [codex]
+dependencies:
+  apm:
+    - ~/.apm-global
+    - ~/.apm-local
+EOF
+fi
+
 apm install -g
 apm compile -g
 ```
