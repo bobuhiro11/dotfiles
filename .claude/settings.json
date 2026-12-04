@@ -1,7 +1,7 @@
 {
   "env": {},
   "language": "english",
-  "includeCoAuthoredBy": false,
+  "includeCoAuthoredBy": true,
   "permissions": {
     "allow": [
       "Write(*)",

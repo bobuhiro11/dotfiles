@@ -11,7 +11,6 @@ description: Shared workflow for Claude Code and Codex
 - Use `uv run` to run Python code.
 - Use `gh` for GitHub operations, including pull requests and issues.
 - Follow the GitHub pull request template and describe the changes clearly.
-- Identify the agent that made the change in the pull request description and
-  commit message.
+- Write tests to verify changes, but do not commit new test files, especially for scripts.
 - For development work, consult the `karpathy-guidelines` skill before
   coding, reviewing, or refactoring.

@@ -7,3 +7,11 @@ dependencies:
     - obra/superpowers/skills/systematic-debugging
     - obra/superpowers/skills/receiving-code-review
     - multica-ai/andrej-karpathy-skills/skills/karpathy-guidelines
+    - obra/superpowers/skills/requesting-code-review
+    - anthropics/skills/skills/internal-comms
+    - anthropics/skills/skills/docx
+    - anthropics/skills/skills/pptx
+    - anthropics/skills/skills/xlsx
+    - anthropics/skills/skills/pdf
+    - https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git
+    - Agents365-ai/drawio-skill/skills/drawio-skill
