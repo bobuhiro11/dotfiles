@@ -15,3 +15,4 @@ dependencies:
     - anthropics/skills/skills/pdf
     - https://gist.github.com/k16shikano/fd287c3133457c4fd8f5601d34aa817d.git
     - Agents365-ai/drawio-skill/skills/drawio-skill
+    - nicobailon/visual-explainer/plugins/visual-explainer
