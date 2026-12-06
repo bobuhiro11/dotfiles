@@ -109,11 +109,8 @@ fi
 
 export PS1='\[$CYAN\]$HOSTNAME_SHORT\[$RESET\]:\[$YELLOW\]\w\[$RESET\]\$ '
 
-[ ! -L "$SSH_AUTH_SOCK" ] && ln -sf $SSH_AUTH_SOCK $HOME/.ssh/ssh_auth_sock
-export SSH_AUTH_SOCK=$HOME/.ssh/ssh_auth_sock
 [ -t 0 ] &&  stty stop undef
 [ -t 0 ] &&  stty start undef
-ssh-add > /dev/null 2>&1
 
 if [ -f $HOME/.goenv/bin/goenv ]; then
   export GOENV_ROOT="$HOME/.goenv"
