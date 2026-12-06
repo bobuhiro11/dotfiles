@@ -155,6 +155,16 @@ function loadenv {
   fi
 }
 
+function aping {
+  if [ "$#" -eq 0 ]; then
+    echo "Usage: aping <host> [host ...]" >&2
+    return 1
+  fi
+  local inventory
+  inventory=$(printf '%s,' "$@")
+  ansible all -i "$inventory" -m ping
+}
+
 [ -f $HOME/.pyenv/bin/pyenv ] && eval "$(pyenv init -)"
 [ -f /usr/share/bash-completion/bash_completion ] && source /usr/share/bash-completion/bash_completion
 [ -f /usr/local/etc/bash_completion ] && source /usr/local/etc/bash_completion
