@@ -2,9 +2,49 @@
 r=${1:-origin}
 b=${2:-master}
 
-git fetch --quiet $r && \
-  git stash --quiet && \
-  git checkout --quiet $b && \
-  git reset --quiet --hard $r/$b && \
-  git submodule update --quiet --checkout && \
-  git log -1
+worktrees=$(mktemp) || exit 1
+trap 'rm -f -- "$worktrees"' EXIT
+git worktree list --porcelain -z > "$worktrees" || exit 1
+while IFS= read -r -d '' entry; do
+  case "$entry" in
+    'worktree '*) worktree=${entry#worktree } ;;
+    "branch refs/heads/$b")
+      cd -- "$worktree" || exit 1
+      unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_INDEX_FILE GIT_IMPLICIT_WORK_TREE GIT_PREFIX
+      break
+      ;;
+  esac
+done < "$worktrees"
+
+# A dot preserves any trailing newlines in the worktree path.
+top=$(git rev-parse --show-toplevel && printf '.') || exit 1
+top=${top%$'\n.'}
+if [[ "$top" == *$'\n' ]]; then
+  printf '%s\n' 'git sync: worktree path ends with a newline, which git submodule cannot handle.' >&2
+  exit 1
+fi
+cd -- "$top" || exit 1
+
+# Read each .gitmodules after its parent reaches the target commit.
+sync_submodules='
+  git submodule init --quiet -- . &&
+    git submodule sync --quiet &&
+    git -c fetch.recurseSubmodules=false submodule update --quiet --checkout --force -- . &&
+    git submodule foreach --quiet '\''sh -c "$sync_submodules"'\''
+'
+export sync_submodules
+
+git check-ref-format "refs/heads/$b" || exit 1
+git fetch --quiet --no-recurse-submodules -- "$r" "refs/heads/$b" || exit 1
+target=$(git rev-parse --verify 'FETCH_HEAD^{commit}') || exit 1
+
+# Use the requested remote for a new branch's upstream when it tracks this commit.
+remote_ref="refs/remotes/$r/$b"
+if ! git show-ref --verify --quiet "refs/heads/$b" &&
+  [[ $(git rev-parse --verify --quiet "$remote_ref^{commit}") == "$target" ]]; then
+  git checkout --quiet --force --no-recurse-submodules -b "$b" "$remote_ref" -- || exit 1
+else
+  git checkout --quiet --force --no-recurse-submodules -B "$b" "$target" -- || exit 1
+fi
+
+sh -c "$sync_submodules" && git log -1
