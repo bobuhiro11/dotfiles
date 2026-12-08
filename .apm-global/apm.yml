@@ -1,6 +1,6 @@
 name: global
 version: 1.0.0
-targets: [codex]
+targets: [codex, opencode]
 dependencies:
   apm:
     - obra/superpowers/skills/verification-before-completion
