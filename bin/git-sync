@@ -47,4 +47,4 @@ else
   git checkout --quiet --force --no-recurse-submodules -B "$b" "$target" -- || exit 1
 fi
 
-sh -c "$sync_submodules" && git log -1
+sh -c "$sync_submodules" && git log -1 && printf '\nWorktree: %s\n' "$top"
