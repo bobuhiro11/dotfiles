@@ -35,7 +35,6 @@ brew "ccusage"
 brew "parquet-cli"
 brew "apm"
 brew "herdr"
-brew "anomalyco/tap/opencode-v2"
 
 cask "alacritty"
 cask "wezterm"
