@@ -1,0 +1,78 @@
+#!/bin/sh
+
+session=${TMUX##*,}
+tab=$(printf '\t')
+
+if [ "${1-}" = list ]; then
+    # A popup is itself a modal pane on newer tmux versions.
+    tmux list-panes -s -t "$session:" -f '#{!=:#{pane_modal_flag},1}' \
+        -F "#{pane_id}${tab}#{pane_program_state}${tab}#{window_name}:#{pane_index}${tab}#{?pane_program_name,#{pane_program_name},#{pane_current_command}}${tab}#{pane_program_message}" |
+        awk -F "$tab" '
+            {
+                icon = " "; color = ""
+                if ($2 == "idle")    { icon = "·"; color = "\033[90m" }
+                if ($2 == "working") { icon = "◐"; color = "\033[36m" }
+                if ($2 == "done")    { icon = "✓"; color = "\033[32m" }
+                if ($2 == "blocked") { icon = "!"; color = "\033[33m" }
+                if ($2 == "error")   { icon = "×"; color = "\033[31m" }
+                printf "%s\t%s%s\033[0m %-13s %-8s %s%s\033[0m%s\n", \
+                    $1, color, icon, $3, $4, color, $2, ($5 == "" ? "" : "  " $5)
+            }
+        '
+    exit
+fi
+
+if [ "${1-}" = preview ]; then
+    lines=${FZF_PREVIEW_LINES:-20}
+    unset previous
+    while :; do
+        current=$(
+            tmux capture-pane -ep -S "-$lines" -t "$2" 2>/dev/null |
+                awk '
+                    NF {
+                        printf "%s%s\n", blank, $0
+                        blank = ""
+                        next
+                    }
+                    { blank = blank $0 "\n" }
+                ' | tail -n "$lines"
+        )
+        if [ -z "${previous+x}" ] || [ "$current" != "$previous" ]; then
+            printf '\033[2J%s\n' "$current"
+            previous=$current
+        fi
+        sleep 0.1
+    done
+fi
+
+if [ "${1-}" = refresh-list ]; then
+    /bin/sh "$0" list > "$PANE_SWITCHER_STATE/next"
+    if ! cmp -s "$PANE_SWITCHER_STATE/next" "$PANE_SWITCHER_STATE/list"; then
+        mv "$PANE_SWITCHER_STATE/next" "$PANE_SWITCHER_STATE/list"
+        printf '%s\n' 'reload-sync(cat "$PANE_SWITCHER_STATE/list")'
+    fi
+    exit
+fi
+
+PANE_SWITCHER_STATE=$(mktemp -d) || exit 1
+trap 'rm -rf -- "$PANE_SWITCHER_STATE"' EXIT
+export PANE_SWITCHER_STATE
+export PANE_SWITCHER_SCRIPT="$0"
+/bin/sh "$0" list > "$PANE_SWITCHER_STATE/list"
+choice=$(
+    FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE= SHELL=/bin/sh fzf \
+        --ansi --delimiter "$tab" --with-nth 2.. --id-nth 1 --track \
+        --layout reverse --bind 'ctrl-/:abort' \
+        --bind 'every(0.1):transform(/bin/sh "$PANE_SWITCHER_SCRIPT" refresh-list)' \
+        --preview '/bin/sh "$PANE_SWITCHER_SCRIPT" preview {1}' \
+        --preview-window 'right,45%,wrap,follow' < "$PANE_SWITCHER_STATE/list"
+) || exit 0
+[ -n "$choice" ] || exit 0
+
+target="$session:.${choice%%"$tab"*}"
+popup="$session:.$TMUX_PANE"
+if [ "$(tmux display-message -p -t "$popup" '#{pane_modal_flag}' 2>/dev/null)" = 1 ]; then
+    # A modal pane must close before its window can change panes.
+    set -- display-popup -C -t "$popup" \;
+fi
+tmux "$@" select-window -t "$target" \; select-pane -t "$target"
