@@ -461,6 +461,12 @@ key = "RBracket"
 mods = "Control"
 chars = "\u001d"
 
+# Send the control character tmux recognizes as C-_.
+[[keyboard.bindings]]
+key = "/"
+mods = "Control"
+chars = "\u001f"
+
 [[keyboard.bindings]]
 key = "T"
 mods = "Command"
