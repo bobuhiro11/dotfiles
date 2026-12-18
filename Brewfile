@@ -35,6 +35,8 @@ brew "ccusage"
 brew "parquet-cli"
 brew "apm"
 brew "herdr"
+brew "glow"
+brew "merman-cli"
 
 cask "alacritty"
 cask "wezterm"
