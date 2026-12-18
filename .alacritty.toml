@@ -461,11 +461,11 @@ key = "RBracket"
 mods = "Control"
 chars = "\u001d"
 
-# Send the control character tmux recognizes as C-_.
+# Send F12 for Ctrl+. so both tmux and the fzf popup recognize it.
 [[keyboard.bindings]]
-key = "/"
+key = "Period"
 mods = "Control"
-chars = "\u001f"
+chars = "\u001b[24~"
 
 [[keyboard.bindings]]
 key = "T"

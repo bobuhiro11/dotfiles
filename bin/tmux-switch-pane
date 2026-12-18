@@ -4,8 +4,11 @@ session=${TMUX##*,}
 tab=$(printf '\t')
 
 if [ "${1-}" = list ]; then
+    agents='^(aider|amp|claude|codex|copilot|cursor-agent|gemini|opencode|pi)$'
     # A popup is itself a modal pane on newer tmux versions.
-    tmux list-panes -s -t "$session:" -f '#{!=:#{pane_modal_flag},1}' \
+    eligible="#{&&:#{!=:#{pane_modal_flag},1},#{!:#{pane_dead}}}"
+    tmux list-panes -s -t "$session:" \
+        -f "#{&&:$eligible,#{m/ri:$agents,#{pane_current_command}}}" \
         -F "#{pane_id}${tab}#{pane_program_state}${tab}#{window_name}:#{pane_index}${tab}#{?pane_program_name,#{pane_program_name},#{pane_current_command}}${tab}#{pane_program_message}" |
         awk -F "$tab" '
             {
@@ -59,13 +62,21 @@ trap 'rm -rf -- "$PANE_SWITCHER_STATE"' EXIT
 export PANE_SWITCHER_STATE
 export PANE_SWITCHER_SCRIPT="$0"
 /bin/sh "$0" list > "$PANE_SWITCHER_STATE/list"
+
+# Reserve 20 result rows plus the prompt and separator.
+preview_height=50%
+height=$(tmux display-message -p -t "$TMUX_PANE" '#{pane_height}')
+if [ "${height:-0}" -ge 27 ]; then
+    preview_height=$((height - 22))
+fi
+
 choice=$(
     FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE= SHELL=/bin/sh fzf \
         --ansi --delimiter "$tab" --with-nth 2.. --id-nth 1 --track \
-        --layout reverse --bind 'ctrl-/:abort' \
+        --layout reverse --bind 'f12:abort' \
         --bind 'every(0.1):transform(/bin/sh "$PANE_SWITCHER_SCRIPT" refresh-list)' \
         --preview '/bin/sh "$PANE_SWITCHER_SCRIPT" preview {1}' \
-        --preview-window 'right,45%,wrap,follow' < "$PANE_SWITCHER_STATE/list"
+        --preview-window "down,$preview_height,wrap,follow" < "$PANE_SWITCHER_STATE/list"
 ) || exit 0
 [ -n "$choice" ] || exit 0
 
