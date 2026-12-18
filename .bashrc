@@ -24,7 +24,6 @@ alias grep='grep --color=auto'
 alias grep_non_comments="grep -v '^\s*$\|^\s*\#'"
 # https://medium.com/@dubistkomisch/how-to-actually-get-italics-and-true-colour-to-work-in-iterm-tmux-vim-9ebe55ebc2be
 alias ssh='TERM=xterm-256color ssh'
-alias date='date "+%Y/%m/%d %H:%M:%S %Z" '
 alias kubectl_get_pods_with_image='kubectl get pods -o custom-columns="NAMESPACE:.metadata.namespace,NAME:.metadata.name,STATUS:.status.phase,READY:.status.conditions[?(@.type==\"Ready\")].status,IMAGE:.spec.containers[*].image" '
 alias kubectl_config_view_flatten_minify_raw='kubectl config view --flatten --minify --raw'
 alias openstack='openstack --insecure '
