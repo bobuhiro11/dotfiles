@@ -39,6 +39,7 @@ brew "glow"
 brew "merman-cli"
 
 cask "alacritty"
+cask "ghostty"
 cask "wezterm"
 cask "font-hack-nerd-font"
 cask "bettertouchtool"
