@@ -2,22 +2,25 @@
 term = xterm-256color
 
 window-decoration = auto
-# The hidden macOS titlebar disables native tabbing.
-macos-titlebar-style = hidden
+macos-titlebar-style = native
 window-theme = system
+theme = One Half Light
 window-padding-x = 0
 window-padding-y = 0
 background-opacity = 1
 
-font-family = Hack Nerd Font Mono
-font-family-bold = Hack Nerd Font Mono
-font-family-italic = Hack Nerd Font Mono
-font-family-bold-italic = Hack Nerd Font Mono
+font-family = UDEV Gothic
+font-family-bold = UDEV Gothic
+font-family-italic = UDEV Gothic
+font-family-bold-italic = UDEV Gothic
 font-style = Regular
 font-style-bold = Bold
 font-style-italic = Italic
-font-style-bold-italic = Bold Italic
+font-style-bold-italic = BoldItalic
 font-size = 14
+font-thicken = true
+font-feature = -calt, -liga, -dlig
+adjust-cell-height = 3
 
 cursor-style = block
 cursor-style-blink = false
