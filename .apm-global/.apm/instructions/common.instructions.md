@@ -16,6 +16,13 @@ description: Shared workflow for Claude Code and Codex
 - For development work, consult the `karpathy-guidelines` skill before
   coding, reviewing, or refactoring.
 
+## Browser use
+
+- Use `terminal-browser` for browser use.
+- When running Codex in tmux, open terminal-browser in the same tmux window
+  whenever possible. Use `terminal-browser open <url> --split right` to open
+  it to the right of the Codex pane, or use `--split down` to open it below.
+
 ## Terminal output
 
 * When explaining a structure, relationship, or workflow in the terminal,
