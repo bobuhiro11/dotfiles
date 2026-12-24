@@ -9,10 +9,10 @@ window-padding-x = 0
 window-padding-y = 0
 background-opacity = 1
 
-font-family = UDEV Gothic
-font-family-bold = UDEV Gothic
-font-family-italic = UDEV Gothic
-font-family-bold-italic = UDEV Gothic
+font-family = UDEV Gothic NF
+font-family-bold = UDEV Gothic NF
+font-family-italic = UDEV Gothic NF
+font-family-bold-italic = UDEV Gothic NF
 font-style = Regular
 font-style-bold = Bold
 font-style-italic = Italic
@@ -27,8 +27,8 @@ cursor-style-blink = false
 shell-integration-features = no-cursor
 cursor-color = cell-foreground
 cursor-text = cell-background
-selection-background = cell-foreground
-selection-foreground = cell-background
+selection-background = #bfceff
+selection-foreground = #383a42
 
 # Copy the normal and bright ANSI palettes verbatim.
 background = #fafafa

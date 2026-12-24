@@ -1,0 +1,4 @@
+--colors=path:fg:blue
+--colors=line:fg:cyan
+--colors=column:fg:cyan
+--colors=match:fg:red
