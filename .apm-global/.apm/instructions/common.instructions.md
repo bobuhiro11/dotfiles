@@ -19,6 +19,8 @@ description: Shared workflow for Claude Code and Codex
 ## Browser use
 
 - Use `terminal-browser` for browser use.
+- If a pane in the same window is already running `terminal-browser`, reuse
+  that pane. You may open multiple tabs in the existing browser.
 - When running Codex in tmux, open terminal-browser in the same tmux window
   whenever possible. Use `terminal-browser open <url> --split right` to open
   it to the right of the Codex pane, or use `--split down` to open it below.
