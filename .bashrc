@@ -67,7 +67,7 @@ if [[ $- == *i* ]]; then
 fi
 export FZF_DEFAULT_COMMAND="find -L . -type d -name '.git' -prune -o -type d -name '.cache' -prune -o -type d -name 'vendor' -prune -o -type f"
 export FZF_DEFAULT_OPTS="--bind=ctrl-k:kill-line --height 1% --min-height=8"
-export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS' --color=fg:#383a42,bg:#fafafa,hl:#e45649 --color=fg+:#383a42,bg+:#f0f0f0,hl+:#e45649'
+export FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/colors"
 export GO111MODULE=on
 export GOPROXY=https://proxy.golang.org,direct
 export GOSUMDB=off
@@ -79,7 +79,16 @@ export KEYTIMEOUT=1 # 10ms for key sequences
 export LANG=en_US.utf-8
 export LC_ALL=en_US.utf-8
 export TZ="Asia/Tokyo"
-export LESS='-i -M -R -F -X'
+export LESS='-i -M -R -F -X --use-color -DSwm -DPwk'
+
+# Use the terminal's One Half Light ANSI palette without forcing color in pipes.
+export GREP_COLORS='mt=01;31:fn=34:ln=36:bn=36:se=36'
+if [[ -z $RIPGREP_CONFIG_PATH && -r $HOME/.ripgreprc ]]; then
+  export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
+fi
+export LS_COLORS=${LS_COLORS-'di=01;34:ln=01;36:ex=01;32'}
+export BAT_THEME=OneHalfLight
+export JQ_COLORS='0;90:0;31:0;32:0;33:0;32:0;36:0;36:1;34'
 
 # https://docs.openstack.org/kolla-ansible/victoria/admin/tls.html
 # os_cacert is optional for trusted certificates
@@ -93,9 +102,15 @@ if [ -n "$TERM_PROGRAM" ] && [ "$TERM_PROGRAM" = "vscode" ]; then
   export EDITOR='code --wait'
 fi
 
-export CYAN=$(tput setaf 6)
-export YELLOW=$(tput setaf 3)
-export GREEN=$(tput setaf 2)
+if [[ $COLORTERM == truecolor || $COLORTERM == 24bit ]]; then
+  export BLUE=$'\e[38;2;1;132;188m'
+  export PURPLE=$'\e[38;2;166;38;164m'
+  export GREEN=$'\e[38;2;80;161;79m'
+else
+  export BLUE=$(tput setaf 4)
+  export PURPLE=$(tput setaf 5)
+  export GREEN=$(tput setaf 2)
+fi
 export RESET=$(tput sgr0)
 shopt -s histappend
 shopt -s autocd
@@ -106,7 +121,7 @@ if [[ "$HOSTNAME_SUFFIX" != "" ]]; then
   export HOSTNAME_SHORT=$(echo $HOSTNAME_SHORT | sed -e "s/\.$HOSTNAME_SUFFIX//g")
 fi
 
-export PS1='\[$CYAN\]$HOSTNAME_SHORT\[$RESET\]:\[$YELLOW\]\w\[$RESET\]\$ '
+export PS1='\[$BLUE\]$HOSTNAME_SHORT\[$RESET\]:\[$PURPLE\]\w\[$RESET\]\$ '
 
 [ -t 0 ] &&  stty stop undef
 [ -t 0 ] &&  stty start undef

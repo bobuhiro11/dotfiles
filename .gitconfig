@@ -1,5 +1,28 @@
 [color]
     ui = true
+[color "grep"]
+    filename = blue
+    linenumber = cyan
+    column = cyan
+    match = bold red
+[color "diff"]
+    meta = bold blue
+    frag = cyan
+    old = red
+    new = green
+    whitespace = black red
+[color "status"]
+    added = green
+    changed = yellow
+    untracked = red
+    unmerged = magenta
+[color "interactive"]
+    header = bold blue
+    help = blue
+    prompt = bold magenta
+[color "branch"]
+    current = green
+    remote = red
 [log]
     decorate = true
 [fetch]

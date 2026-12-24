@@ -1,10 +1,14 @@
+check_for_update_on_startup = false
 approval_policy = "on-request"
 sandbox_mode = "danger-full-access"
 
 [features]
+tui_multi_backend = false
 codex_git_commit = true
 
 [tui]
+show_tooltips = false
+theme = "one-half-light-codex"
 alternate_screen = "never"
 screen_reader_detection_done = true
 

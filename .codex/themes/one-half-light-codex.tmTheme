@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Adapted from sonph/onehalf, sublimetext/OneHalfLight.tmTheme.
+MIT License
+
+Copyright (c) 2019 Son A. Pham <sp@sonpham.me>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<plist version="1.0">
+<dict>
+  <key>name</key><string>One Half Light (Codex)</string>
+  <key>settings</key>
+  <array>
+    <dict>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#383a42</string>
+        <key>background</key><string>#fafafa</string>
+        <key>lineHighlight</key><string>#f0f0f0</string>
+        <key>selection</key><string>#bfceff</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>comment</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#a0a1a7</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>
+        variable.parameter.function, source.java meta.class.java meta.method.java, source.java
+        meta.class.java meta.class.body.java, source.js variable.other.object.js, source.js
+        meta.block.js variable.other.object.js, source.js meta.block.js
+        meta.function-call.method.js variable.other.readwrite.js, source.js
+        meta.function-call.method.js variable.function.js, source.js
+        support.constant.prototype.js
+      </string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#383a42</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>
+        keyword, storage, meta.selector, markup.bold, punctuation.definition.bold,
+        markup.italic, punctuation.definition.italic
+      </string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#a626a4</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>
+        variable, entity.name.tag, source.js meta.function.js variable.parameter.function.js,
+        source.js variable.other.readwrite.js, source.js meta.function-call.method.js
+        variable.other.readwrite.js, source.js meta.block.js variable.other.readwrite.js
+      </string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#e45649</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>
+        entity.name.function, meta.require, support.function.any-method,
+        keyword.other.special-method, support.function, markup.heading
+        punctuation.definition.heading, entity.name.section, source.js meta.property.object.js
+        entity.name.function.js
+      </string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#0184bc</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>
+        support.class, entity.name.class, entity.name.type.class, meta.class,
+        constant.numeric, constant, entity.other.attribute-name,
+        entity.other.attribute-name.id, punctuation.definition.entity, markup.changed
+      </string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#c18401</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>string, markup.raw.inline, meta.link, markup.quote, string.regexp</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#50a14f</string>
+      </dict>
+    </dict>
+    <!-- Codex uses alpha 01 to inherit the terminal background for diff lines and gutters. -->
+    <dict>
+      <key>scope</key><string>markup.inserted</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#50a14f</string>
+        <key>background</key><string>#fafafa01</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.deleted</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#e45649</string>
+        <key>background</key><string>#fafafa01</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>constant.character.escape</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#0997b3</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>invalid.illegal</string>
+      <key>settings</key><dict>
+        <key>background</key><string>#e45649</string>
+        <key>foreground</key><string>#fafafa</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>invalid.broken, invalid.deprecated</string>
+      <key>settings</key><dict>
+        <key>background</key><string>#c18401</string>
+        <key>foreground</key><string>#fafafa</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>invalid.unimplemented</string>
+      <key>settings</key><dict>
+        <key>background</key><string>#a626a4</string>
+        <key>foreground</key><string>#fafafa</string>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

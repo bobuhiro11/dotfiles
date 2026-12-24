@@ -27,7 +27,7 @@
 "
 " Font:
 " brew tap homebrew/cask-fonts
-" brew install font-hack-nerd-font --cask
+" brew install font-udev-gothic-nf --cask
 "
 " Ripgrep:
 " curl -LO https://github.com/BurntSushi/ripgrep/releases/download/13.0.0/ripgrep-13.0.0-x86_64-unknown-linux-musl.tar.gz
@@ -74,18 +74,26 @@ endif
 function s:is_plugged(name)
   return exists('g:plugs') && has_key(g:plugs, a:name) && isdirectory(g:plugs[a:name].dir)
 endfunction
+function! s:BottomFzf(options) abort
+  return fzf#vim#with_preview({
+        \ 'window': {'width': 1.0, 'height': max([10, &lines / 5]), 'yoffset': 1.0},
+        \ 'options': a:options + ['--footer=', '--no-border']
+        \ })
+endfunction
+
 function! RipgrepFzf(query, fullscreen)
   let query = substitute(a:query, ' ', '.*', 'g')
 
   if executable('rg')
-    let l:command_fmt = 'rg --text --no-binary --column --line-number --no-heading --color=always --ignore-case --colors "match:fg:0xe4,0x56,0x49" --colors "path:fg:0x38,0x3a,0x42" --colors "line:fg:0x38,0x3a,0x42" -g "!zz_generated.deepcopy.go" %s || true'
+    let l:command_fmt = 'rg --text --no-binary --column --line-number --no-heading --color=always --ignore-case --colors match:fg:black --colors match:style:underline --colors path:fg:blue --colors line:none --colors column:none -g "!zz_generated.deepcopy.go" %s || true'
   else
-    let l:command_fmt = 'GREP_COLORS="fn=:ln=:se=:" grep --color=always -irnIH --max-count=100 --exclude-dir=.svn --exclude-dir=.git --exclude=tags --exclude=tags.lock --exclude-dir=vendor %s ./ || true'
+    let l:command_fmt = 'GREP_COLORS="mt=01;4;30:fn=34:ln=:se=" grep --color=always -irnIH --max-count=100 --exclude-dir=.svn --exclude-dir=.git --exclude=tags --exclude=tags.lock --exclude-dir=vendor %s ./ || true'
   endif
   let initial_command = printf(command_fmt, shellescape(query))
   let reload_command = printf(command_fmt, " $(echo {q} | sed 's/ /.*/g')")
-  let spec = {'options': ['--phony', '--query', query, '--bind', 'change:reload:'.reload_command]}
-  call fzf#vim#grep(initial_command, 1, fzf#vim#with_preview(spec), a:fullscreen)
+  let options = ['--phony', '--query', query, '--bind', 'change:reload:'.reload_command]
+  let spec = a:fullscreen ? fzf#vim#with_preview({'options': options}) : s:BottomFzf(options)
+  call fzf#vim#grep(initial_command, 1, spec, a:fullscreen)
 endfunction
 if has('nvim')
   set signcolumn=yes
@@ -174,6 +182,34 @@ if s:is_plugged('vim-airline')
   let g:airline#extensions#wordcount#enabled = 0
   let g:airline_powerline_fonts = 1
   let g:airline_theme='onehalflight'
+  " Airline supplies its own terminal, diagnostic and accent colors.
+  function! s:OneHalfLightAirline(palette) abort
+    if g:airline_theme !=# 'onehalflight'
+      return
+    endif
+    let l:muted = a:palette.normal.airline_b[0]
+    for [l:mode, l:sections] in items(a:palette)
+      if l:mode ==# 'accents'
+        continue
+      endif
+      for l:section in values(l:sections)
+        if l:section[0] ==# l:muted
+          let l:section[0] = '#383a42'
+          let l:section[2] = '237'
+        endif
+      endfor
+      let l:sections.airline_term = ['#fafafa', '#383a42', '231', '237']
+      let l:sections.airline_warning = ['#383a42', '#c18401', '237', '136']
+      let l:sections.airline_error = ['#383a42', '#e45649', '237', '167']
+    endfor
+    let a:palette.accents.red = ['#e45649', '', '167', '']
+    let a:palette.accents.green = ['#50a14f', '', '71', '']
+    let a:palette.accents.blue = ['#0184bc', '', '31', '']
+    let a:palette.accents.yellow = ['#c18401', '', '136', '']
+    let a:palette.accents.orange = copy(a:palette.accents.yellow)
+    let a:palette.accents.purple = ['#a626a4', '', '127', '']
+  endfunction
+  let g:airline_theme_patch_func = expand('<SID>') . 'OneHalfLightAirline'
   let g:airline_section_z = airline#section#create_right(['colnr'])
 endif
 let g:suda_smart_edit = 1
@@ -192,6 +228,7 @@ let g:EasyMotion_smartcase = 1
 let g:fugitive_summary_format = "%cs || %s %d || %<(20,trunc)%an"
 let g:fzf_layout = { 'down': '~20%' }
 let g:fzf_preview_window = []
+let $FZF_DEFAULT_OPTS_FILE = expand('~/.config/fzf/colors')
 let $FZF_DEFAULT_OPTS = $FZF_DEFAULT_OPTS . ' --bind ctrl-q:select-all+accept'
 let g:copilot_filetypes = { '*': v:true }
 let g:tmuxcomplete#asyncomplete_source_options = {
@@ -208,8 +245,8 @@ let g:tmuxcomplete#asyncomplete_source_options = {
       \     }
       \ }
 nnoremap <leader>. :source $HOME/.vimrc<CR>
-nnoremap <C-p> :Files<CR>
-nnoremap <C-l> :History<CR>
+nnoremap <silent> <C-p> :call fzf#vim#files('', <SID>BottomFzf([]))<CR>
+nnoremap <silent> <C-l> :call fzf#vim#history(<SID>BottomFzf([]))<CR>
 nnoremap <C-@> :CD<CR>
 nnoremap <Leader>p :Git pr 
 nnoremap <Leader>s :call ToggleGit('Git show')<CR>
@@ -243,9 +280,9 @@ nmap s <Plug>(easymotion-overwin-f2)
 nnoremap <silent> K :call <SID>show_documentation()<CR>
 syntax enable
 filetype plugin indent on
-highlight Directory guifg=#FF0000 ctermfg=lightblue ctermbg=black guibg=black
+highlight Directory guifg=#0184bc ctermfg=31 ctermbg=231 guibg=#fafafa
 highlight VertSplit guibg=NONE cterm=NONE
-highlight SpecialKey ctermfg=darkgray guifg=darkgray ctermbg=black guibg=black
+highlight SpecialKey ctermfg=237 guifg=#383a42 ctermbg=231 guibg=#fafafa
 highlight clear SpellBad
 highlight SpellBad cterm=underline
 highlight clear SpellCap
@@ -254,6 +291,39 @@ scriptencoding utf-8
 command! Pbcopy silent %w !pbcopy
 command! -nargs=* -bang RG call RipgrepFzf(<q-args>, <bang>0)
 command! -nargs=* -complete=dir CD call fzf#run(fzf#wrap({'source': 'find ~ -maxdepth 3 -type d', 'sink': 'cd'}))
+function! s:OneHalfLightHighlights() abort
+  " Vim's embedded terminal has a separate palette for ANSI output in fzf.
+  let g:terminal_ansi_colors = repeat([
+        \ '#383a42', '#e45649', '#50a14f', '#c18401',
+        \ '#0184bc', '#a626a4', '#0997b3', '#fafafa'], 2)
+  highlight fzf1 guifg=#e45649 guibg=#383a42 ctermfg=167 ctermbg=237 gui=nocombine
+  highlight fzf2 guifg=#50a14f guibg=#383a42 ctermfg=71 ctermbg=237 gui=nocombine
+  highlight fzf3 guifg=#fafafa guibg=#383a42 ctermfg=231 ctermbg=237 gui=nocombine
+
+  highlight LineNr ctermfg=237 guifg=#383a42
+  highlight Search ctermfg=237 ctermbg=254 guifg=#383a42 guibg=#e5e5e5
+  highlight Visual ctermfg=237 ctermbg=153 guifg=#383a42 guibg=#bfceff
+  highlight! link CurSearch Visual
+  highlight! link IncSearch Visual
+  highlight! link PmenuSel Visual
+  highlight! link QuickFixLine Visual
+  highlight! link WildMenu Visual
+  highlight MatchParen ctermfg=237 ctermbg=153 guifg=#383a42 guibg=#bfceff
+
+  highlight LspErrorText ctermfg=167 guifg=#e45649
+  highlight LspWarningText ctermfg=136 guifg=#c18401
+  highlight! link LspInformationText Directory
+  highlight! link LspHintText Comment
+  highlight! link LspErrorHighlight LspErrorText
+  highlight! link LspWarningHighlight LspWarningText
+  highlight! link LspInformationHighlight LspInformationText
+  highlight! link LspHintHighlight LspHintText
+  highlight! link LspReference Search
+endfunction
+augroup OneHalfLightHighlights
+  autocmd!
+  autocmd ColorScheme onehalflight call s:OneHalfLightHighlights()
+augroup END
 if s:is_plugged('onehalf')
   colorscheme onehalflight
   set termguicolors
@@ -404,9 +474,9 @@ augroup MyAutoCmd
   "	hard	tab	
   "　Zenkaku　Space　
   " spaces at EOL 
-  autocmd VimEnter,WinEnter,ColorScheme,Syntax * highlight TAB ctermbg=237 guibg=#f0f0f0
-  autocmd VimEnter,WinEnter,ColorScheme,Syntax * highlight WhitespaceEOL ctermbg=red guibg=red
-  autocmd VimEnter,WinEnter,ColorScheme,Syntax * highlight ZenkakuSpace ctermbg=red guibg=red
+  autocmd VimEnter,WinEnter,ColorScheme,Syntax * highlight TAB ctermbg=255 guibg=#f0f0f0
+  autocmd VimEnter,WinEnter,ColorScheme,Syntax * highlight WhitespaceEOL ctermbg=167 guibg=#e45649
+  autocmd VimEnter,WinEnter,ColorScheme,Syntax * highlight ZenkakuSpace ctermbg=167 guibg=#e45649
   autocmd VimEnter,WinEnter,ColorScheme,Syntax * highlight! link SignColumn LineNr
   autocmd VimEnter,WinEnter,ColorScheme,Syntax * call matchadd('ZenkakuSpace', '　')
   autocmd VimEnter,WinEnter,ColorScheme,Syntax * call matchadd('TAB', '\t')

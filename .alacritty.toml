@@ -9,20 +9,20 @@ decorations = "full"
 size = 14
 
   [font.normal]
-  family = "Hack Nerd Font Mono"
+  family = "UDEV Gothic NF"
   style = "Regular"
 
   [font.bold]
-  family = "Hack Nerd Font Mono"
+  family = "UDEV Gothic NF"
   style = "Bold"
 
   [font.italic]
-  family = "Hack Nerd Font Mono"
+  family = "UDEV Gothic NF"
   style = "Italic"
 
   [font.bold_italic]
-  family = "Hack Nerd Font Mono"
-  style = "Bold Italic"
+  family = "UDEV Gothic NF"
+  style = "BoldItalic"
 
   [font.offset]
   x = 0
@@ -31,6 +31,10 @@ size = 14
 [colors.primary]
 background = "0xfafafa"
 foreground = "0x383a42"
+
+[colors.selection]
+text = "0x383a42"
+background = "0xbfceff"
 
 [colors.normal]
 black = "0x383a42"

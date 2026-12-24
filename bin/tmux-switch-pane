@@ -13,11 +13,11 @@ if [ "${1-}" = list ]; then
         awk -F "$tab" '
             {
                 icon = " "; color = ""
-                if ($2 == "idle")    { icon = "·"; color = "\033[90m" }
-                if ($2 == "working") { icon = "◐"; color = "\033[36m" }
-                if ($2 == "done")    { icon = "✓"; color = "\033[32m" }
-                if ($2 == "blocked") { icon = "!"; color = "\033[33m" }
-                if ($2 == "error")   { icon = "×"; color = "\033[31m" }
+                if ($2 == "idle")    { icon = "·"; color = "\033[38;2;160;161;167m" }
+                if ($2 == "working") { icon = "◐"; color = "\033[38;2;9;151;179m" }
+                if ($2 == "done")    { icon = "✓"; color = "\033[38;2;80;161;79m" }
+                if ($2 == "blocked") { icon = "!"; color = "\033[38;2;193;132;1m" }
+                if ($2 == "error")   { icon = "×"; color = "\033[38;2;228;86;73m" }
                 printf "%s\t%s%s\033[0m %-13s %-8s %s%s\033[0m%s\n", \
                     $1, color, icon, $3, $4, color, $2, ($5 == "" ? "" : "  " $5)
             }
@@ -71,7 +71,7 @@ if [ "${height:-0}" -ge 27 ]; then
 fi
 
 choice=$(
-    FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE= SHELL=/bin/sh fzf \
+    FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE="$HOME/.config/fzf/colors" SHELL=/bin/sh fzf \
         --ansi --delimiter "$tab" --with-nth 2.. --id-nth 1 --track \
         --layout reverse --bind 'f12:abort' \
         --bind 'every(0.1):transform(/bin/sh "$PANE_SWITCHER_SCRIPT" refresh-list)' \

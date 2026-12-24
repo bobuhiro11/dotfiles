@@ -3,6 +3,20 @@ onboarding = false
 [theme]
 name = "one-light"
 
+# One Half Light overrides for the built-in One Light theme.
+[theme.custom]
+accent = "#0184bc"
+active_row_bg = "#e5e5e5"
+selection_bg = "#bfceff"
+surface0 = "#f0f0f0"
+surface1 = "#e5e5e5"
+surface_dim = "#fafafa"
+overlay1 = "#383a42"
+subtext0 = "#383a42"
+blue = "#0184bc"
+teal = "#0997b3"
+peach = "#c18401"
+
 [keys]
 prefix = "ctrl+j"
 focus_pane_left = ""
