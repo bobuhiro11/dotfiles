@@ -78,10 +78,6 @@ if ! empty(glob('~/.vim/autoload/plug.vim'))
       call system('git -C ' . shellescape(dir) . ' restore -- doc/tags-ja')
     endif
   endfunction
-  augroup vimdoc_ja
-    autocmd!
-    autocmd FileType vim-plug call s:RestoreVimdocTags()
-  augroup END
 endif
 function s:is_plugged(name)
   return exists('g:plugs') && has_key(g:plugs, a:name) && isdirectory(g:plugs[a:name].dir)
@@ -332,14 +328,7 @@ function! s:OneHalfLightHighlights() abort
   highlight! link LspHintHighlight LspHintText
   highlight! link LspReference Search
 endfunction
-augroup OneHalfLightHighlights
-  autocmd!
-  autocmd ColorScheme onehalflight call s:OneHalfLightHighlights()
-augroup END
-if s:is_plugged('onehalf')
-  colorscheme onehalflight
-  set termguicolors
-endif
+
 function! ToggleGit(command) abort
   let l:before = winnr('$')
   execute 'botright vertical' a:command
@@ -475,14 +464,19 @@ function! s:register_lsp_servers() abort
   endif
 endfunction
 
-augroup MyLsp
-  autocmd!
-  autocmd User lsp_setup call s:register_lsp_servers()
-  autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
-augroup END
-
 augroup MyAutoCmd
   autocmd!
+  if exists('*s:RestoreVimdocTags')
+    autocmd FileType vim-plug call s:RestoreVimdocTags()
+  endif
+  autocmd ColorScheme onehalflight call s:OneHalfLightHighlights()
+  if s:is_plugged('onehalf')
+    colorscheme onehalflight
+    set termguicolors
+  endif
+
+  autocmd User lsp_setup call s:register_lsp_servers()
+  autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
   "	hard	tab	
   "　Zenkaku　Space　
   " spaces at EOL 
