@@ -70,6 +70,18 @@ if ! empty(glob('~/.vim/autoload/plug.vim'))
   Plug 'github/copilot.vim', {'tag': 'v1.32.0'}
   Plug 'iamcco/markdown-preview.nvim', { 'do': { -> mkdp#util#install() }, 'for': ['markdown', 'vim-plug']}
   call plug#end()
+
+  " vim-plug regenerates this tracked index after every update.
+  function! s:RestoreVimdocTags() abort
+    let dir = g:plugs['vimdoc-ja'].dir
+    if isdirectory(dir . '/.git')
+      call system('git -C ' . shellescape(dir) . ' restore -- doc/tags-ja')
+    endif
+  endfunction
+  augroup vimdoc_ja
+    autocmd!
+    autocmd FileType vim-plug call s:RestoreVimdocTags()
+  augroup END
 endif
 function s:is_plugged(name)
   return exists('g:plugs') && has_key(g:plugs, a:name) && isdirectory(g:plugs[a:name].dir)
